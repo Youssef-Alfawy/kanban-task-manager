@@ -14,14 +14,6 @@ interface Task {
 }
 
 const storageKey = "kanban-tasks";
-const cleanupKey = "kanban-clean-start-v1";
-
-try {
-  if (localStorage.getItem(cleanupKey) !== "done") {
-    localStorage.removeItem(storageKey);
-    localStorage.setItem(cleanupKey, "done");
-  }
-} catch {}
 
 const title = document.getElementById("task-title") as HTMLInputElement;
 const description = document.getElementById(
