@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Task Manager</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header id="header" class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <i class="fa-solid fa-table-columns"></i><span>Kanban</span>
+          </div>
+          <button
+            id="add-task-btn"
+            class="add-task-button"
+            type="button"
+            aria-label="Add task"
+          >
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="board-main">
+        <section id="board" class="kanban-grid">
+          <div class="kanban-column column-todo" data-status="todo">
+            <div class="column-heading">
+              <div class="column-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div class="column-title-wrap">
+                <h2 class="column-title">To Do</h2>
+                <span class="column-count" id="todo-count">0 tasks</span>
+              </div>
+            </div>
+            <div class="task-list" id="todo-list"></div>
+          </div>
+          <div class="kanban-column column-progress" data-status="in-progress">
+            <div class="column-heading">
+              <div class="column-icon"><i class="fa-solid fa-spinner"></i></div>
+              <div class="column-title-wrap">
+                <h2 class="column-title">In Progress</h2>
+                <span class="column-count" id="progress-count">0 tasks</span>
+              </div>
+            </div>
+            <div class="task-list" id="progress-list"></div>
+          </div>
+          <div class="kanban-column column-completed" data-status="completed">
+            <div class="column-heading">
+              <div class="column-icon">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="column-title-wrap">
+                <h2 class="column-title">Completed</h2>
+                <span class="column-count" id="completed-count">0 tasks</span>
+              </div>
+            </div>
+            <div class="task-list" id="completed-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="footer" class="site-footer">
+        <p>Made with <i class="fa-solid fa-heart"></i> by Youssef Alfawy</p>
+      </footer>
+    </div>
+
+    <div class="modal-overlay is-hidden" id="modal-overlay">
+      <section
+        class="task-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div class="modal-header">
+          <h2 id="modal-title">Create New Task</h2>
+          <button
+            class="close-modal-btn"
+            id="close-modal-btn"
+            type="button"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="task-form" novalidate>
+          <div class="form-field title-field">
+            <label for="task-title"
+              ><i class="fa-solid fa-heading"></i> Task Title
+              <span class="required-mark">*</span></label
+            >
+            <input
+              id="task-title"
+              type="text"
+              maxlength="100"
+              placeholder="What needs to be done?"
+              autocomplete="off"
+            />
+            <small class="field-error" id="title-error"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="task-priority"
+                ><i class="fa-solid fa-flag"></i> Priority</label
+              >
+              <select id="task-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="task-due-date"
+                ><i class="fa-regular fa-calendar"></i> Due Date</label
+              >
+              <input id="task-due-date" type="date" />
+              <small class="field-error" id="date-error"></small>
+            </div>
+          </div>
+          <div class="form-field description-field">
+            <label for="task-description"
+              ><i class="fa-solid fa-align-left"></i> Description</label
+            >
+            <textarea
+              id="task-description"
+              maxlength="500"
+              placeholder="Add more details about this task..."
+            ></textarea>
+            <div class="char-count" id="char-count">0/500</div>
+          </div>
+          <div class="modal-actions">
+            <button class="button button-light" id="cancel-btn" type="button">
+              Cancel
+            </button>
+            <button class="button button-primary" type="submit">
+              <i class="fa-solid fa-plus"></i> Add Task
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="toast-message" id="toast-message"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
